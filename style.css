@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --green: #153c32;
+  --green-2: #246b53;
+  --mint: #e8f3ec;
+  --ink: #18231f;
+  --muted: #66736d;
+  --line: #e0e8e3;
+  --paper: #f5f8f5;
+}
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.app { width: min(100%, 620px); margin: 0 auto; padding: 20px 16px 34px; }
+.top { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 45px; height: 45px; display:grid; place-items:center; border-radius: 15px; color:#fff; background:var(--green); font-size:26px; }
+.eyebrow { margin:0 0 2px; font-size:10px; letter-spacing:1.6px; color:var(--green-2); font-weight:800; }
+h1 { margin:0; font-size:25px; letter-spacing:-.7px; }
+.beta { margin-left:auto; padding:6px 9px; border-radius:20px; background:var(--mint); color:var(--green); font-size:10px; font-weight:800; letter-spacing:.8px; }
+.intro { padding:28px 2px 18px; }
+.intro h2 { margin:0 0 7px; font-size:28px; letter-spacing:-.9px; }
+.intro p { margin:0; color:var(--muted); line-height:1.5; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:20px; padding:17px; margin-bottom:14px; box-shadow:0 5px 18px #173d3010; }
+.panel-heading { display:flex; align-items:center; justify-content:space-between; }
+h3 { margin:0 0 13px; font-size:16px; }
+.panel-heading h3 { margin-bottom:0; }
+.live-dot { color:var(--green-2); font-size:12px; font-weight:700; }
+#reader { margin:15px 0 12px; overflow:hidden; border-radius:13px; min-height:0; }
+#reader:empty { display:none; }
+#reader video { border-radius:13px; }
+#reader__dashboard { padding:8px !important; }
+.actions { display:flex; gap:9px; }
+button { border:0; border-radius:12px; padding:13px 15px; font:inherit; font-weight:700; cursor:pointer; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.primary { background:var(--green); color:white; }
+.secondary { background:var(--mint); color:var(--green); }
+.actions button { flex:1; }
+.hint { margin:11px 0 0; color:var(--muted); font-size:12px; line-height:1.45; }
+label { display:block; margin-bottom:7px; font-size:12px; color:var(--muted); font-weight:700; }
+.search-row { display:flex; gap:8px; }
+input { min-width:0; flex:1; border:1px solid #d6e1da; background:#fbfdfb; border-radius:12px; padding:12px; font-size:16px; }
+.status { margin:5px 2px 13px; font-size:13px; color:var(--muted); }
+.status.error { color:#a12d2d; }
+.result-panel[hidden] { display:none; }
+.product-top { display:flex; gap:13px; align-items:flex-start; margin-bottom:16px; }
+.product-image { width:84px; height:84px; object-fit:contain; border-radius:12px; background:#f2f6f2; }
+.product-title { font-size:19px; font-weight:800; line-height:1.25; margin:0 0 5px; }
+.maker { color:var(--muted); font-size:12px; margin:0; }
+.tag { display:inline-block; margin-top:8px; border-radius:20px; background:var(--mint); color:var(--green); padding:5px 8px; font-size:11px; font-weight:700; }
+.facts { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px; }
+.fact { border:1px solid var(--line); background:#fbfdfb; border-radius:12px; padding:12px; }
+.fact .name { color:var(--muted); font-size:11px; }
+.fact .value { font-size:19px; font-weight:800; margin-top:4px; overflow-wrap:anywhere; }
+.fact .unit { font-size:11px; font-weight:500; color:var(--muted); }
+.subhead { margin:17px 0 8px; font-size:13px; font-weight:800; }
+.ingredients { color:#536159; font-size:13px; line-height:1.5; margin:0; }
+.nutrient-list { list-style:none; margin:0; padding:0; }
+.nutrient-list li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.nutrient-list li:last-child { border-bottom:0; }
+.nutrient-list span:last-child { font-weight:700; text-align:right; }
+footer { padding:12px 4px; color:var(--muted); font-size:11px; line-height:1.5; }
+footer p { margin:0 0 7px; }
+footer a { color:var(--green-2); font-weight:700; }
+@media (max-width:360px) { .actions { flex-direction:column; } .intro h2 {font-size:25px;} }

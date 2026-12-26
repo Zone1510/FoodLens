@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153c32">
+  <title>FoodLens — Nutrition Scanner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark">✳</div>
+      <div>
+        <p class="eyebrow">FOOD, MADE CLEAR</p>
+        <h1>FoodLens</h1>
+      </div>
+      <span class="beta">BETA</span>
+    </header>
+
+    <section class="intro">
+      <h2>What's in your food?</h2>
+      <p>Scan a barcode or enter it manually to see nutrition facts.</p>
+    </section>
+
+    <section class="panel scanner-panel">
+      <div class="panel-heading">
+        <h3>Scan a product</h3>
+        <span class="live-dot">● Ready</span>
+      </div>
+      <div id="reader" aria-label="Barcode scanner"></div>
+      <div class="actions">
+        <button id="start-scan" class="primary">Open camera scanner</button>
+        <button id="stop-scan" class="secondary" disabled>Stop scanner</button>
+      </div>
+      <p class="hint">Camera access requires HTTPS and permission. If scanning doesn't work, enter the barcode below.</p>
+    </section>
+
+    <section class="panel search-panel">
+      <h3>Search by barcode</h3>
+      <form id="barcode-form">
+        <label for="barcode">Barcode number</label>
+        <div class="search-row">
+          <input id="barcode" inputmode="numeric" autocomplete="off" placeholder="e.g. 3017620422003" required>
+          <button class="primary" type="submit">Look up</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Ready to scan or look up a product.</div>
+    <section id="result" class="panel result-panel" hidden></section>
+
+    <footer>
+      <p>Nutrition information is provided by Open Food Facts. Product data may be incomplete or user-submitted. Check the package label for the most accurate information.</p>
+      <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts ↗</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
